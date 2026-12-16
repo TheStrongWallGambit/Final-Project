@@ -23,7 +23,21 @@ public class Board {
     }
     
     public void addRandomTile(){
-
+        ArrayList<Integer> spots = new ArrayList<Integer>();
+        for (int i = 0; i < 16; i++){
+            if (grid[i / 4][i % 4].getValue() == 0){
+                spots.add(i);
+            }
+        }
+        if (spots.size() > 0){
+            int spot = spots.get((int) (Math.random() * spots.size()));
+            double chance = Math.random();
+            int value = 2;
+            if (chance < 0.1){
+                value = 4;
+            }
+            grid[spot / 4][spot % 4] = new NumberTile(value);
+        }
     }
 
     public void merge(ArrayList<Tile> list, int i){
@@ -42,7 +56,7 @@ public class Board {
         boolean moved = false;
         for (int r = 0; r < 4; r++){
             ArrayList<Tile> list = new ArrayList<Tile>();
-            for (int c = 0l c < 4; c++){
+            for (int c = 0; c < 4; c++){
                 if (grid[r][c].getValue() != 0) {
                     list.add(grid[r][c]);
                 }
