@@ -1,10 +1,10 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-
+// draws the game and reads the arrow keys 
 public class GamePanel extends JPanel implements KeyListener{
     private Board board;
-
+    // makes a new board and starts listening for keys 
     public GamePanel() {
         board = new Board();
         setPreferredSize(new Dimension(400, 450));
@@ -14,6 +14,7 @@ public class GamePanel extends JPanel implements KeyListener{
     }
 
     @Override 
+    // draws the score, the tiles and Game Over 
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
         g.setFont(new Font("Arial", Font.BOLD, 30));
@@ -28,7 +29,7 @@ public class GamePanel extends JPanel implements KeyListener{
            }
         }     
     }
-
+    // draws one tile with its top left corner at x, y
     public void drawTile(Graphics g, Tile t, int x, int y) {
         g.setColor(t.getColor());
         g.fillRect(x+5, y+5, 90, 90);
@@ -44,6 +45,7 @@ public class GamePanel extends JPanel implements KeyListener{
             g.drawString(text, x + 50 - width / 2, y + 60);
         }
     }
+    // moves the board when you press an arrow key
     @Override 
     public void keyPressed(KeyEvent e){
         int turns = -1;
@@ -59,7 +61,9 @@ public class GamePanel extends JPanel implements KeyListener{
         else if (e.getKeyCode() == KeyEvent.VK_UP) {
             turns = 3;
         }
+        // turn it so the direction you pressed faces left
         if (turns != -1){
+            // turn it the rest of the way back
             for (int i = 0; i < turns; i++) {
                 board.rotate();
             }
@@ -70,6 +74,7 @@ public class GamePanel extends JPanel implements KeyListener{
             if (moved) {
                 board.addRandomTile();
             }
+            // not used but KeyListener needs it
             repaint();
         }
     }

@@ -1,8 +1,9 @@
 import java.util.ArrayList;
+// keeps track of the grid and the score 
 public class Board {
     private Tile[][] grid;
     private int score;
-    
+    // makes an empty board and adds 2 random tiles 
     public Board() {
         grid = new Tile[4][4];
         score = 0;
@@ -14,6 +15,7 @@ public class Board {
         addRandomTile();
         addRandomTile();
     }
+    // tile at row r, column c 
     public Tile getTile(int r, int c){
         return grid[r][c];
     }
@@ -21,13 +23,14 @@ public class Board {
     public int getScore(){
         return score;
     }
-    
+    // puts a 2 or a 4 in a random empty spot 
     public void addRandomTile(){
         ArrayList<Integer> spots = new ArrayList<Integer>();
         for (int i = 0; i < 16; i++){
             if (grid[i / 4][i % 4].getValue() == 0){
                 spots.add(i);
             }
+            // 10% chance of a 4
         }
         if (spots.size() > 0){
             int spot = spots.get((int) (Math.random() * spots.size()));
@@ -37,7 +40,9 @@ public class Board {
                 value = 4;
             }
             grid[spot / 4][spot % 4] = new NumberTile(value);
+            // combines matching tiles in a row, calls itself on the next spot
         }
+        // base case: the last tile has nothing next to it
     }
 
     public void merge(ArrayList<Tile> list, int i){
@@ -49,6 +54,7 @@ public class Board {
             list.remove(i + 1);
             score += list.get(i).getValue();
         }
+        // slides every row left, returns true if anything moved
         merge(list, i + 1);
     }
 
@@ -69,6 +75,7 @@ public class Board {
                 if(grid[r][c].getValue() != list.get(c).getValue()) {
                     moved = true;
                 }
+                // turns the board clockwise so moveLeft works for every direction
                 grid[r][c] = list.get(c);
             }
         }
@@ -77,6 +84,7 @@ public class Board {
     public  void rotate() {
         Tile[][] copy = new Tile [4][4];
         for (int r = 0; r < 4; r++) {
+            // true if the board is full and nothing can merge
             for (int c = 0; c < 4; c++) {
                 copy[c][3 - r] = grid[r][c];
             }
