@@ -1,5 +1,6 @@
 import java.awt.Color;
 
+// parent class for every square on the board
 public abstract class Tile{
     private int value;
     // saves the number for the tile 

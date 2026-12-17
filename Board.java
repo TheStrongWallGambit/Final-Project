@@ -30,22 +30,22 @@ public class Board {
             if (grid[i / 4][i % 4].getValue() == 0){
                 spots.add(i);
             }
-            // 10% chance of a 4
         }
         if (spots.size() > 0){
             int spot = spots.get((int) (Math.random() * spots.size()));
             double chance = Math.random();
             int value = 2;
+            // 10% chance of a 4
             if (chance < 0.1){
                 value = 4;
             }
             grid[spot / 4][spot % 4] = new NumberTile(value);
-            // combines matching tiles in a row, calls itself on the next spot
         }
-        // base case: the last tile has nothing next to it
     }
 
+    // combines matching tiles in a row, calls itself on the next spot
     public void merge(ArrayList<Tile> list, int i){
+        // base case: the last tile has nothing next to it
         if (i >= list.size()-1) {
             return;
         }
@@ -54,10 +54,10 @@ public class Board {
             list.remove(i + 1);
             score += list.get(i).getValue();
         }
-        // slides every row left, returns true if anything moved
         merge(list, i + 1);
     }
 
+    // slides every row left, returns true if anything moved
     public boolean moveLeft(){
         boolean moved = false;
         for (int r = 0; r < 4; r++){
@@ -75,16 +75,15 @@ public class Board {
                 if(grid[r][c].getValue() != list.get(c).getValue()) {
                     moved = true;
                 }
-                // turns the board clockwise so moveLeft works for every direction
                 grid[r][c] = list.get(c);
             }
         }
         return moved;
     }
+    // turns the board clockwise so moveLeft works for every direction
     public  void rotate() {
         Tile[][] copy = new Tile [4][4];
         for (int r = 0; r < 4; r++) {
-            // true if the board is full and nothing can merge
             for (int c = 0; c < 4; c++) {
                 copy[c][3 - r] = grid[r][c];
             }
@@ -92,6 +91,7 @@ public class Board {
         grid = copy;
     }
 
+    // true if the board is full and nothing can merge
     public boolean isGameOver() {
         for (int r = 0; r<4; r++) {
             for (int c = 0; c<4; c++) {
@@ -102,15 +102,4 @@ public class Board {
         }
         return true;
     }
-     public static void main(String[] args) {
-        Board b = new Board();
-        ArrayList<Tile> row = new ArrayList<Tile>();
-        for (int i = 0; i<4; i++){
-            row.add(new NumberTile(2));
-        }
-        b.merge(row, 0);
-        for (Tile t: row){
-            System.out.print(t.getValue() + " ");
-        }
-     }
 }

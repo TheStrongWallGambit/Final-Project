@@ -61,24 +61,24 @@ public class GamePanel extends JPanel implements KeyListener{
         else if (e.getKeyCode() == KeyEvent.VK_UP) {
             turns = 3;
         }
-        // turn it so the direction you pressed faces left
         if (turns != -1){
-            // turn it the rest of the way back
+            // turn it so the direction you pressed faces left
             for (int i = 0; i < turns; i++) {
                 board.rotate();
             }
             boolean moved = board.moveLeft();
+            // turn it the rest of the way back
             for (int i = turns; i < 4; i++) {
                 board.rotate();
             }
             if (moved) {
                 board.addRandomTile();
             }
-            // not used but KeyListener needs it
             repaint();
         }
     }
 
+    // not used but KeyListener needs it
     @Override
     public void keyReleased(KeyEvent e) {}
 

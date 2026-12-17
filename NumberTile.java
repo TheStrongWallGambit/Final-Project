@@ -17,6 +17,7 @@ public class NumberTile extends Tile{
         for (int n = 2; n < getValue(); n = n*2){
             shade = shade+22;
         }
+        // 255 is the highest a color can go
         shade = Math.min(shade, 255);
         return new Color(shade, shade, shade);
     }
